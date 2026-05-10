@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كايرو أوتو هب - دليل خدمات السيارات في القاهرة الكبرى</title>
+  <meta name="description" content="أكبر دليل متخصص لورش السيارات والتوكيلات وقطع الغيار في القاهرة والجيزة والقليوبية. اعثر على أفضل ورش الصيانة وقطع غيار السيارات.">
+  <meta name="keywords" content="ورش سيارات, ميكانيكا, سمكرة, قطع غيار, توكيلات, القاهرة, الجيزة, القليوبية, كايرو أوتو هب, صيانة سيارات, إكسسوارات سيارات">
+  <meta name="author" content="Cairo Auto Hub">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1B2A4A">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="كايرو أوتو هب - دليل خدمات السيارات في القاهرة الكبرى">
+  <meta property="og:description" content="أكبر دليل متخصص لورش السيارات والتوكيلات وقطع الغيار في القاهرة والجيزة والقليوبية">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="كايرو أوتو هب">
+  <meta property="og:locale" content="ar_AR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="كايرو أوتو هب - دليل خدمات السيارات">
+  <meta name="twitter:description" content="أكبر دليل متخصص لخدمات السيارات في القاهرة الكبرى">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://cairoautohub.com/">
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23E8491D'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='white'%3E🔧%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23E8491D'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='white'%3E🔧%3C/text%3E%3C/svg%3E">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "كايرو أوتو هب",
+    "description": "أكبر دليل متخصص لخدمات السيارات في القاهرة الكبرى",
+    "url": "https://cairoautohub.com/",
+    "areaServed": ["القاهرة", "الجيزة", "القليوبية"],
+    "serviceType": ["ورش صيانة", "توكيلات", "قطع غيار", "إكسسوارات سيارات"],
+    "inLanguage": "ar"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="nav-brand" onclick="App.navigate('home')">
+        <div class="brand-icon">🔧</div>
+        <div>كايرو <span>أوتو هب</span></div>
+      </a>
+      <button class="nav-toggle" onclick="App.toggleMobileNav()" aria-label="القائمة">☰</button>
+      <div class="nav-links">
+        <a href="#" id="home-link" class="active" onclick="App.navigate('home')">الرئيسية</a>
+        <a href="#" id="listings-link" onclick="App.navigate('listings')">الدليل</a>
+        <a href="#" id="add-link" onclick="App.navigate('add-listing')">إضافة ورشة</a>
+        <a href="#" id="admin-link" onclick="App.navigate('admin')">لوحة التحكم</a>
+        <a href="#" class="btn-add-listing" onclick="App.navigate('add-listing')">+ إضافة نشاط تجاري</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile nav overlay -->
+  <div class="nav-overlay" id="nav-overlay" onclick="App.closeMobileNav()"></div>
+
+  <!-- ============================================================
+       VIEW: HOME
+       ============================================================ -->
+  <section class="view" id="view-home" style="display:none;">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            دليل خدمات السيارات في القاهرة الكبرى
+            <span>أكبر قاعدة بيانات لورش الصيانة والتوكيلات وقطع الغيار</span>
+          </h1>
+          <p class="hero-subtitle">اعثر على أفضل ورش الصيانة والتوكيلات وقطع الغيار في القاهرة والجيزة والقليوبية</p>
+          <div class="hero-search">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="hero-search-input" placeholder="ابحث عن ورشة، توكيل، قطع غيار..." />
+            <button class="search-btn" id="hero-search-btn">بحث</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-number" id="hero-count-total">0</div>
+              <div class="hero-stat-label">ورشة وخدمة</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-number" id="hero-count-verified">0</div>
+              <div class="hero-stat-label">ورش موثقة</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-number" id="hero-count-districts">0</div>
+              <div class="hero-stat-label">منطقة تغطية</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Categories -->
+    <div class="quick-categories">
+      <div class="container">
+        <h2 class="section-title">تصفح حسب الخدمة</h2>
+        <div class="categories-grid">
+          <div class="category-card" onclick="App.filterByCategory('workshops')">
+            <div class="icon">🔧</div>
+            <h3>ورش الصيانة</h3>
+            <div class="count">ميكانيكا - كهرباء - سمكرة - تكييف</div>
+          </div>
+          <div class="category-card" onclick="App.filterByCategory('agencies')">
+            <div class="icon">🏭</div>
+            <h3>التوكيلات</h3>
+            <div class="count">مراكز خدمة معتمدة من الوكالة</div>
+          </div>
+          <div class="category-card" onclick="App.filterByCategory('spareparts')">
+            <div class="icon">⚙️</div>
+            <h3>قطع الغيار</h3>
+            <div class="count">جديد - استيراد - جملة - تشليح</div>
+          </div>
+          <div class="category-card" onclick="App.filterByCategory('accessories')">
+            <div class="icon">✨</div>
+            <h3>الإكسسوارات</h3>
+            <div class="count">عناية - صوتيات - تنجيد - إضاءة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vehicle Types Bar -->
+    <div class="vehicle-bar">
+      <div class="container">
+        <span class="vehicle-bar-label">نوع مركبتك:</span>
+        <button class="vehicle-btn active" onclick="App.filterByVehicle('')">جميع المركبات</button>
+        <button class="vehicle-btn" onclick="App.filterByVehicle('private')">🚗 ملاكي</button>
+        <button class="vehicle-btn" onclick="App.filterByVehicle('light-truck')">🚐 نقل</button>
+        <button class="vehicle-btn" onclick="App.filterByVehicle('heavy-truck')">🚛 نقل ثقيل</button>
+      </div>
+    </div>
+
+    <!-- Featured Listings -->
+    <div class="quick-categories" style="background:var(--bg-body);">
+      <div class="container">
+        <h2 class="section-title">ورش وخدمات مميزة</h2>
+        <p class="section-subtitle">أفضل الورش والخدمات الموثقة في القاهرة الكبرى</p>
+        <div class="listings-grid" id="featured-listings"></div>
+        <div style="text-align:center;margin-top:30px;">
+          <button class="btn btn-primary btn-lg" onclick="App.navigate('listings')">عرض جميع الورش والخدمات</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       VIEW: LISTINGS
+       ============================================================ -->
+  <section class="view listings-page" id="view-listings" style="display:none;">
+    <div class="container">
+      <div class="listings-header">
+        <div>
+          <h2>دليل الورش والخدمات</h2>
+          <span class="results-count" id="results-count">0 نتيجة</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <div class="hero-search" style="max-width:300px;">
+            <input type="text" id="search-input" placeholder="بحث..." style="padding:10px 14px;padding-right:40px;font-size:0.9rem;" />
+            <span class="search-icon" style="font-size:1rem;right:12px;">🔍</span>
+            <button class="search-btn" id="search-btn" style="padding:8px 16px;font-size:0.85rem;">بحث</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="filter-toggle-btn" onclick="App.toggleMobileFilter()">🔽 تصفية النتائج</button>
+
+      <div class="listings-toolbar">
+        <div class="sort-controls">
+          <label for="sort-select">ترتيب حسب:</label>
+          <select id="sort-select" onchange="App.applySort()">
+            <option value="default">الأحدث</option>
+            <option value="rating">التقييم</option>
+            <option value="name">الاسم</option>
+          </select>
+        </div>
+        <div class="results-badge" id="results-badge"></div>
+      </div>
+
+      <div class="listings-layout">
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar" id="filters-sidebar">
+          <h3>🔍 تصفية البحث</h3>
+
+          <div class="filter-group">
+            <label>المحافظة</label>
+            <select id="filter-province"></select>
+          </div>
+
+          <div class="filter-group">
+            <label>المنطقة</label>
+            <select id="filter-district"></select>
+          </div>
+
+          <div class="filter-group">
+            <label>نوع المركبة</label>
+            <select id="filter-vehicle"></select>
+          </div>
+
+          <div class="filter-group">
+            <label>تصنيف الخدمة</label>
+            <select id="filter-category"></select>
+          </div>
+
+          <div class="filter-group">
+            <label>التخصص</label>
+            <select id="filter-type"></select>
+          </div>
+
+          <div class="filter-actions">
+            <button class="btn btn-primary" onclick="App.applyFilters()">تطبيق التصفية</button>
+            <button class="btn btn-outline" onclick="App.resetFilters()">إعادة تعيين</button>
+          </div>
+        </aside>
+
+        <!-- Results -->
+        <div>
+          <div class="listings-grid" id="listings-grid"></div>
+          <div class="pagination" id="listings-pagination"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VIEW: ADD LISTING
+       ============================================================ -->
+  <section class="view add-listing-page" id="view-add-listing" style="display:none;">
+    <div class="container">
+      <div class="form-container">
+        <h2>إضافة نشاطك التجاري</h2>
+        <p class="form-subtitle">أضف ورشتك أو مركز خدمتك إلى دليل كايرو أوتو هب واصل إلى آلاف العملاء</p>
+
+        <form id="add-listing-form" novalidate>
+          <div class="form-content">
+            <!-- Section 1 -->
+            <div class="form-section">
+              <h3><span class="step-number">1</span> بيانات النشاط</h3>
+              <div class="form-group">
+                <label>اسم الورشة أو المركز <span class="required">*</span></label>
+                <input type="text" name="name" placeholder="مثال: ورشة النصر للميكانيكا" required>
+              </div>
+              <div class="form-group">
+                <label>التخصص</label>
+                <input type="text" name="specialization" placeholder="مثال: ميكانيكا سيارات ملاكي">
+              </div>
+              <div class="form-group">
+                <label>وصف النشاط</label>
+                <textarea name="description" placeholder="اكتب وصفاً مختصراً لخدماتك (أقل من 200 حرف)"></textarea>
+              </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="form-section">
+              <h3><span class="step-number">2</span> معلومات الاتصال</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>رقم الهاتف <span class="required">*</span></label>
+                  <input type="tel" name="phone" placeholder="مثال: 01012345678" required>
+                </div>
+                <div class="form-group">
+                  <label>رقم الواتساب</label>
+                  <input type="tel" name="whatsapp" placeholder="مثال: 201012345678">
+                  <div class="help-text">مثال: 201012345678 (مع مفتاح الدولة بدون +)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="form-section">
+              <h3><span class="step-number">3</span> الموقع</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>المحافظة <span class="required">*</span></label>
+                  <select name="province"></select>
+                </div>
+                <div class="form-group">
+                  <label>المنطقة <span class="required">*</span></label>
+                  <select name="district"></select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>رابط الموقع على الخريطة (اختياري)</label>
+                  <input type="url" name="mapUrl" placeholder="رابط Google Maps">
+                </div>
+              </div>
+              <div class="map-container">
+                <div class="map-placeholder">
+                  <div class="icon">🗺️</div>
+                  <p>سيتم تفعيل الخريطة التفاعلية قريباً</p>
+                  <p style="font-size:0.8rem;">يمكنك إضافة رابط موقعك من Google Maps</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="form-section">
+              <h3><span class="step-number">4</span> التصنيف</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>تصنيف الخدمة <span class="required">*</span></label>
+                  <select name="serviceCategory"></select>
+                </div>
+                <div class="form-group">
+                  <label>التخصص</label>
+                  <select name="serviceType"></select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>نوع المركبة</label>
+                <select name="vehicleType">
+                  <option value="private">🚗 ملاكي</option>
+                  <option value="light-truck">🚐 نقل</option>
+                  <option value="heavy-truck">🚛 نقل ثقيل</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">إرسال الطلب</button>
+            <p style="text-align:center;color:var(--text-muted);font-size:0.82rem;margin-top:12px;">
+              سيتم مراجعة طلبك من قبل الإدارة خلال 24 ساعة
+            </p>
+          </div>
+
+          <!-- Success -->
+          <div class="success-message" style="display:none;">
+            <div class="icon">✅</div>
+            <h2>تم إرسال طلبك بنجاح!</h2>
+            <p>شكراً لك! سيتم مراجعة بيانات نشاطك التجاري من قبل فريق الإدارة وسيتم إضافته إلى الدليل قريباً.</p>
+            <button type="button" class="btn btn-primary btn-lg" onclick="App.navigate('home')">العودة إلى الرئيسية</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VIEW: ADMIN
+       ============================================================ -->
+  <section class="view admin-page" id="view-admin" style="display:none;">
+    <div class="admin-header">
+      <div class="container">
+        <h1>🔧 لوحة التحكم - كايرو أوتو هب</h1>
+        <div class="admin-user">
+          <span id="admin-username">مدير النظام</span>
+          <button class="btn btn-sm btn-outline" style="border-color:rgba(255,255,255,0.3);color:white;" onclick="App.handleLogout()">تسجيل خروج</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-body">
+      <div class="container">
+        <!-- Stats -->
+        <div class="admin-stats">
+          <div class="stat-card">
+            <div class="number" id="stat-total">0</div>
+            <div class="label">إجمالي الإعلانات</div>
+          </div>
+          <div class="stat-card">
+            <div class="number" id="stat-verified">0</div>
+            <div class="label">موثقة</div>
+          </div>
+          <div class="stat-card">
+            <div class="number" id="stat-featured">0</div>
+            <div class="label">مميزة</div>
+          </div>
+          <div class="stat-card">
+            <div class="number" id="stat-pending">0</div>
+            <div class="label">طلبات معلقة</div>
+          </div>
+          <div class="stat-card">
+            <div class="number" id="stat-workshops">0</div>
+            <div class="label">ورش الصيانة</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="admin-toolbar">
+          <div class="tab-group">
+            <button class="tab-btn active" data-tab="listings" onclick="App.renderAdminTab('listings')">جميع الإعلانات</button>
+            <button class="tab-btn" data-tab="pending" onclick="App.renderAdminTab('pending')">الطلبات المعلقة</button>
+            <button class="tab-btn" data-tab="categories" onclick="App.renderAdminTab('categories')">إدارة التصنيفات</button>
+          </div>
+          <div class="search-box">
+            <input type="text" id="admin-search" placeholder="بحث في الإعلانات..." oninput="App.searchAdmin()">
+          </div>
+        </div>
+
+        <!-- All Listings -->
+        <div class="admin-section active" id="admin-section-listings">
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>اسم الورشة</th>
+                  <th>المنطقة</th>
+                  <th>التصنيف</th>
+                  <th>الهاتف</th>
+                  <th>التوثيق</th>
+                  <th>مميز</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="admin-listings-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pending -->
+        <div class="admin-section" id="admin-section-pending">
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>اسم الورشة</th>
+                  <th>المنطقة</th>
+                  <th>التصنيف</th>
+                  <th>الهاتف</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="admin-pending-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Categories Manager -->
+        <div class="admin-section" id="admin-section-categories">
+          <div style="background:var(--bg-card);border-radius:var(--radius-md);padding:30px;box-shadow:var(--shadow-sm);">
+            <h3 style="margin-bottom:20px;">إدارة التصنيفات</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+              <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:20px;">
+                <h4 style="color:var(--accent-primary);margin-bottom:12px;">🔧 ورش الصيانة</h4>
+                <ul style="font-size:0.9rem;color:var(--text-secondary);">
+                  <li>• ميكانيكا</li><li>• كهرباء</li><li>• سمكرة ودهان</li><li>• تزييت وفلتر</li>
+                  <li>• تكييف سيارات</li><li>• إطارات وبنشر</li><li>• زجاج سيارات</li><li>• فحص إلكتروني</li>
+                </ul>
+              </div>
+              <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:20px;">
+                <h4 style="color:var(--accent-primary);margin-bottom:12px;">🏭 التوكيلات</h4>
+                <ul style="font-size:0.9rem;color:var(--text-secondary);">
+                  <li>• تويوتا</li><li>• هيونداي</li><li>• نيسان</li><li>• بي إم دبليو</li>
+                  <li>• مرسيدس</li><li>• كيا</li><li>• شيفروليه</li><li>• هوندا</li>
+                </ul>
+              </div>
+              <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:20px;">
+                <h4 style="color:var(--accent-primary);margin-bottom:12px;">⚙️ قطع الغيار</h4>
+                <ul style="font-size:0.9rem;color:var(--text-secondary);">
+                  <li>• قطع غيار جديد</li><li>• قطع غيار استيراد</li><li>• قطع غيار جملة</li>
+                  <li>• تشليح سيارات</li><li>• مواتير وفتيس</li><li>• رفايع وطقم سمكرة</li>
+                </ul>
+              </div>
+              <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:20px;">
+                <h4 style="color:var(--accent-primary);margin-bottom:12px;">✨ الإكسسوارات</h4>
+                <ul style="font-size:0.9rem;color:var(--text-secondary);">
+                  <li>• عناية السيارة</li><li>• صوتيات</li><li>• فرش وتنجيد</li>
+                  <li>• إضاءة</li><li>• زينة سيارات</li><li>• أنظمة حماية وأمان</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ADMIN EDIT MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="admin-edit-modal">
+    <div class="modal-box" style="position:relative;max-width:500px;">
+      <button class="modal-close" onclick="App.closeAdminEdit()">✕</button>
+      <h2>✏️ تعديل الإعلان</h2>
+      <p>قم بتعديل بيانات الورشة أو الخدمة</p>
+      <form id="admin-edit-form" onsubmit="event.preventDefault(); App.saveAdminEdit();">
+        <div class="form-group">
+          <label>اسم الورشة <span class="required">*</span></label>
+          <input type="text" id="edit-name" required>
+        </div>
+        <div class="form-group">
+          <label>التخصص</label>
+          <input type="text" id="edit-specialization">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>الهاتف <span class="required">*</span></label>
+            <input type="tel" id="edit-phone" required>
+          </div>
+          <div class="form-group">
+            <label>المنطقة</label>
+            <input type="text" id="edit-district">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>الوصف</label>
+          <textarea id="edit-description" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">حفظ التعديلات</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- ============================================================
+       LOGIN MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box" style="position:relative;">
+      <button class="modal-close" onclick="App.hideLoginModal()">✕</button>
+      <h2>🔐 تسجيل دخول الإدارة</h2>
+      <p>يرجى إدخال بيانات الدخول للوصول إلى لوحة التحكم</p>
+      <form id="login-form" onsubmit="event.preventDefault(); App.handleLogin(event);">
+        <div class="modal-error" id="login-error">❌ اسم المستخدم أو كلمة المرور غير صحيحة</div>
+        <div class="form-group">
+          <label>اسم المستخدم</label>
+          <input type="text" id="login-username" placeholder="أدخل اسم المستخدم" required>
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="login-password" placeholder="أدخل كلمة المرور" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">تسجيل الدخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">🔧 كايرو <span>أوتو هب</span></div>
+          <p>أكبر دليل متخصص لخدمات السيارات في القاهرة الكبرى. نساعدك في العثور على أفضل ورش الصيانة والتوكيلات وقطع الغيار في القاهرة والجيزة والقليوبية.</p>
+        </div>
+        <div>
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="#" onclick="App.navigate('home')">الرئيسية</a></li>
+            <li><a href="#" onclick="App.navigate('listings')">الدليل الكامل</a></li>
+            <li><a href="#" onclick="App.navigate('add-listing')">إضافة نشاط تجاري</a></li>
+            <li><a href="#" onclick="App.navigate('admin')">لوحة التحكم</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>تصفح حسب الخدمة</h4>
+          <ul>
+            <li><a href="#" onclick="App.filterByCategory('workshops')">ورش الصيانة</a></li>
+            <li><a href="#" onclick="App.filterByCategory('agencies')">التوكيلات</a></li>
+            <li><a href="#" onclick="App.filterByCategory('spareparts')">قطع الغيار</a></li>
+            <li><a href="#" onclick="App.filterByCategory('accessories')">الإكسسوارات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>المحافظات</h4>
+          <ul>
+            <li><a href="#" onclick="App.filterByProvince('cairo')">القاهرة</a></li>
+            <li><a href="#" onclick="App.filterByProvince('giza')">الجيزة</a></li>
+            <li><a href="#" onclick="App.filterByProvince('qalyubia')">القليوبية</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 كايرو أوتو هب - جميع الحقوق محفوظة
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       TOAST CONTAINER
+       ============================================================ -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ============================================================
+       BACK TO TOP
+       ============================================================ -->
+  <button class="back-to-top" id="back-to-top">↑</button>
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
